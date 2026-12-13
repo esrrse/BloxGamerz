@@ -3,98 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b16">
-  <title>BloxGamerz — Play Beyond</title>
-  <meta name="description" content="Discover BloxGamerz: a modern hub for games, challenges, and community.">
+  <meta name="theme-color" content="#07091a">
+  <title>Blox Fruits — Dealer Stock & Trading Hub</title>
+  <meta name="description" content="Track the last stock from both Blox Fruits fruit dealers and join a trading lobby.">
   <style>
-    :root { --ink:#f8f9ff; --muted:#abb2c7; --panel:#11162a; --purple:#8b5cf6; --cyan:#42d9ff; --pink:#ff5fb7; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; min-height:100vh; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#080b16; }
-    body::before { content:""; position:fixed; inset:0; z-index:-2; background:radial-gradient(circle at 15% 15%,rgba(139,92,246,.22),transparent 28%),radial-gradient(circle at 85% 25%,rgba(66,217,255,.12),transparent 24%),linear-gradient(135deg,#080b16,#0b1020 60%,#090d19); }
-    body::after { content:""; position:fixed; inset:0; z-index:-1; opacity:.18; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,#000,transparent 75%); }
-    a { color:inherit; text-decoration:none; }
-    .shell { width:min(1120px,calc(100% - 40px)); margin:auto; }
-    nav { height:88px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:900; letter-spacing:-.6px; }
-    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,var(--purple),var(--cyan)); box-shadow:0 8px 28px rgba(139,92,246,.35); }
-    .nav-links { display:flex; gap:28px; color:var(--muted); font-size:14px; font-weight:700; }
-    .nav-links a:hover { color:#fff; }
-    .hero { min-height:520px; display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:40px; padding:42px 0 70px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.1); border-radius:999px; padding:8px 12px; color:#dfe3f3; background:rgba(255,255,255,.035); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; }
-    .eyebrow i { width:7px; height:7px; border-radius:50%; background:#53e5a2; box-shadow:0 0 12px #53e5a2; }
-    h1 { max-width:700px; margin:20px 0 18px; font-size:clamp(48px,7vw,82px); line-height:.94; letter-spacing:-5px; }
-    .gradient-text { background:linear-gradient(100deg,#fff 15%,#bfa7ff 48%,#67ddff 85%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .hero p { max-width:590px; margin:0 0 30px; color:var(--muted); font-size:18px; line-height:1.7; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; }
-    .button { min-height:52px; display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:14px; padding:0 22px; font-weight:900; transition:.2s ease; }
-    .button-primary { background:linear-gradient(135deg,var(--purple),#7057ee); box-shadow:0 14px 34px rgba(139,92,246,.28); }
-    .button-primary:hover { transform:translateY(-3px); box-shadow:0 18px 38px rgba(139,92,246,.38); }
-    .button-secondary { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); }
-    .game-card { position:relative; width:min(390px,90%); aspect-ratio:1/.88; margin:auto; border:1px solid rgba(255,255,255,.1); border-radius:32px; background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025)); box-shadow:0 28px 80px rgba(0,0,0,.35); transform:rotate(3deg); overflow:hidden; }
-    .game-card::before { content:""; position:absolute; width:260px; height:260px; left:50%; top:44%; transform:translate(-50%,-50%); border-radius:38%; background:linear-gradient(145deg,#9b79ff,#53d6ff); box-shadow:inset -22px -18px 42px rgba(55,35,170,.38),0 30px 60px rgba(75,163,255,.24); }
-    .game-card::after { content:""; position:absolute; left:50%; top:43%; width:148px; height:148px; transform:translate(-50%,-50%) rotate(45deg); border:18px solid rgba(255,255,255,.88); border-radius:24%; }
-    .stat { position:absolute; z-index:2; padding:12px 15px; border:1px solid rgba(255,255,255,.12); border-radius:14px; background:rgba(8,11,22,.78); backdrop-filter:blur(12px); font-size:12px; color:var(--muted); }
-    .stat strong { display:block; margin-bottom:3px; color:#fff; font-size:16px; }
-    .stat-one { right:-20px; top:52px; }
-    .stat-two { left:-24px; bottom:48px; }
-    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:18px 0 70px; }
-    .feature { min-height:180px; border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:24px; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); }
-    .feature-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; margin-bottom:18px; background:rgba(139,92,246,.13); color:#b9a5ff; font-size:20px; }
-    .feature h2 { margin:0 0 8px; font-size:18px; }
-    .feature p { margin:0; color:var(--muted); line-height:1.55; font-size:14px; }
-    footer { border-top:1px solid rgba(255,255,255,.07); padding:24px 0 38px; color:#7d8498; font-size:13px; }
-    @media (max-width:760px) {
-      .shell { width:min(100% - 28px,1120px); }
-      nav { height:72px; }
-      .nav-links { display:none; }
-      .hero { min-height:auto; grid-template-columns:1fr; gap:24px; padding:30px 0 40px; text-align:center; }
-      h1 { margin-inline:auto; font-size:clamp(46px,15vw,68px); letter-spacing:-3.5px; }
-      .hero p { margin-inline:auto; font-size:16px; }
-      .eyebrow { margin:auto; }
-      .actions { justify-content:center; }
-      .game-card { width:min(320px,82%); margin-top:18px; }
-      .features { grid-template-columns:1fr; padding-bottom:44px; }
-      .feature { min-height:0; }
-      .stat-one { right:-12px; }
-      .stat-two { left:-12px; }
-    }
-    @media (max-width:390px) { .button { width:100%; } h1 { font-size:44px; } }
-    @media (prefers-reduced-motion:no-preference) { .game-card { animation:float 5s ease-in-out infinite; } @keyframes float { 50% { transform:translateY(-10px) rotate(1deg); } } }
+    :root{--bg:#07091a;--panel:#11152a;--panel2:#171b33;--text:#f6f7ff;--muted:#9ea5bd;--cyan:#61d8ff;--violet:#9b7cff;--green:#57e6a5;--border:rgba(255,255,255,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 10% 0%,rgba(155,124,255,.16),transparent 28%),radial-gradient(circle at 95% 20%,rgba(97,216,255,.10),transparent 24%),var(--bg)}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(1120px,calc(100% - 32px));margin:auto}nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-.5px}.brandmark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 8px 25px rgba(155,124,255,.28)}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px;font-weight:800}.navlinks a:hover{color:white}
+    .hero{display:flex;justify-content:space-between;align-end;gap:24px;padding:40px 0 28px}.hero h1{margin:8px 0 10px;font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-4px}.hero p{max-width:600px;margin:0;color:var(--muted);line-height:1.6}.eyebrow{color:#b9c0d5;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px}.status{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--border);border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.035);color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    .dealers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dealer{border:1px solid var(--border);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.025));overflow:hidden}.dealerhead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--border)}.dealerhead h2{margin:0;font-size:17px}.dealerhead span{color:var(--muted);font-size:12px}.fruitgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}.fruit{min-height:92px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:16px;padding:12px;background:rgba(7,9,26,.38)}.fruitart{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:16px;font-size:27px;background:linear-gradient(135deg,rgba(155,124,255,.3),rgba(97,216,255,.16));border:1px solid rgba(255,255,255,.08)}.fruitname{font-weight:900}.fruitmeta{margin-top:5px;color:var(--muted);font-size:12px}.empty{grid-column:1/-1;color:var(--muted);padding:26px;text-align:center}
+    .section{padding:34px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.pillbutton{border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.05);color:white;padding:10px 13px;font-weight:850;cursor:pointer}.pillbutton:hover{background:rgba(255,255,255,.09)}
+    .lobby{display:grid;grid-template-columns:1.4fr .6fr;gap:16px}.tradefeed,.panel{border:1px solid var(--border);border-radius:20px;background:rgba(17,21,42,.72)}.trade{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border)}.trade:last-child{border-bottom:0}.avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#293057,#4d376e);font-weight:900}.trade strong{display:block;font-size:14px}.trade p{margin:5px 0 0;color:var(--muted);font-size:13px}.server{color:var(--green);font-size:12px;font-weight:900}.panel{padding:18px}.panel h3{margin:0 0 14px}.field{width:100%;border:1px solid var(--border);border-radius:12px;background:#0a0d20;color:white;padding:12px;margin-bottom:10px;outline:none}.field:focus{border-color:var(--violet)}.full{width:100%;min-height:44px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--violet),#7462e9);color:white;font-weight:900;cursor:pointer}.updates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.update{border:1px solid var(--border);border-radius:16px;padding:16px;background:rgba(255,255,255,.025)}.tag{display:inline-block;margin-bottom:10px;border-radius:999px;padding:5px 8px;background:rgba(97,216,255,.09);color:var(--cyan);font-size:11px;font-weight:900}.update h3{margin:0 0 7px;font-size:15px}.update p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}footer{border-top:1px solid var(--border);padding:24px 0 38px;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.shell{width:min(100% - 24px,1120px)}nav{height:68px}.navlinks{display:none}.hero{display:block;padding:26px 0 22px}.hero h1{letter-spacing:-2.5px}.status{display:inline-flex;margin-top:16px}.dealers,.lobby,.updates{grid-template-columns:1fr}.fruitgrid{grid-template-columns:1fr}.section{padding:26px 0}.sectionhead{align-items:center}.trade{grid-template-columns:auto 1fr}.server{grid-column:2}.dealerhead{align-items:flex-start}.fruit{min-height:82px}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <nav aria-label="Main navigation">
-      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">▶</span> BloxGamerz</a>
-      <div class="nav-links"><a href="#games">Games</a><a href="#community">Community</a><a href="#about">About</a></div>
-    </nav>
+<main class="shell">
+  <nav aria-label="Main navigation"><a class="brand" href="#"><span class="brandmark">BF</span> BloxGamerz</a><div class="navlinks"><a href="#dealers">Dealer Stock</a><a href="#lobby">Trading Lobby</a><a href="#updates">Updates</a></div></nav>
+  <header class="hero"><div><div class="eyebrow">Blox Fruits Trading Hub</div><h1>Latest stocks,<br>live trades.</h1><p>Check the last known stock from both fruit dealers, then find a lobby and start trading.</p></div><div class="status"><i class="dot"></i><span id="lastChecked">Checking stock…</span></div></header>
 
-    <section class="hero">
-      <div>
-        <div class="eyebrow"><i></i> The next level is here</div>
-        <h1><span class="gradient-text">Play beyond</span> limits.</h1>
-        <p>Jump into a new kind of gaming experience. Discover worlds, team up with friends, and make every session count.</p>
-        <div class="actions">
-          <a class="button button-primary" id="play-button" href="#games">Start playing <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="#community">Join community</a>
-        </div>
-      </div>
-      <div class="game-card" aria-label="Stylized gaming controller artwork">
-        <div class="stat stat-one"><strong>24/7</strong>Online worlds</div>
-        <div class="stat stat-two"><strong>Level up</strong>Every session</div>
-      </div>
-    </section>
+  <section id="dealers">
+    <div class="sectionhead"><div><h2>Dealer Stock</h2><p>Last recorded inventory for both dealers</p></div><button class="pillbutton" id="refreshStock" type="button">Refresh stock</button></div>
+    <div class="dealers">
+      <article class="dealer"><div class="dealerhead"><h2>Regular Fruit Dealer</h2><span id="regularTime">Last seen: —</span></div><div class="fruitgrid" id="regularStock"><div class="empty">No stock recorded yet</div></div></article>
+      <article class="dealer"><div class="dealerhead"><h2>Advanced Fruit Dealer</h2><span id="advancedTime">Last seen: —</span></div><div class="fruitgrid" id="advancedStock"><div class="empty">No stock recorded yet</div></div></article>
+    </div>
+  </section>
 
-    <section class="features" id="games">
-      <article class="feature" id="community"><div class="feature-icon">✦</div><h2>Play together</h2><p>Find your team, join a server, and turn every match into a shared adventure.</p></article>
-      <article class="feature"><div class="feature-icon">⚡</div><h2>Instant action</h2><p>Clean navigation and fast access keep the focus on playing, not waiting.</p></article>
-      <article class="feature" id="about"><div class="feature-icon">◆</div><h2>Built for everyone</h2><p>A friendly, responsive experience that feels great on phones, tablets, and desktops.</p></article>
-    </section>
-  </main>
-  <footer><div class="shell">© <span id="year"></span> BloxGamerz. Built for players.</div></footer>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <section class="section" id="lobby"><div class="sectionhead"><div><h2>Trading Lobby</h2><p>Find a player or post a trade request</p></div></div><div class="lobby">
+    <div class="tradefeed"><article class="trade"><div class="avatar">K</div><div><strong>Kai_RBX</strong><p>Offering Kitsune · Looking for 2× high-tier fruits</p></div><span class="server">Lobby 42</span></article><article class="trade"><div class="avatar">N</div><div><strong>NovaTrade</strong><p>Offering Dragon + Dough · Accepting offers</p></div><span class="server">Lobby 18</span></article><article class="trade"><div class="avatar">Z</div><div><strong>ZeroFruit</strong><p>Looking for Leopard or Sound · Fast trade</p></div><span class="server">Lobby 7</span></article></div>
+    <form class="panel" id="tradeForm"><h3>Post a trade</h3><input class="field" id="username" placeholder="Your Roblox username" required><input class="field" id="offer" placeholder="You offer (e.g. Shadow)"><input class="field" id="want" placeholder="You want (e.g. Dough)"><button class="full" type="submit">Post to lobby</button></form>
+  </div></section>
+
+  <section class="section" id="updates"><div class="sectionhead"><div><h2>Recent Updates</h2><p>Trading and stock notes</p></div></div><div class="updates"><article class="update"><span class="tag">Stock</span><h3>Both Dealers</h3><p>The latest stock for the Regular and Advanced Fruit Dealers can be viewed above.</p></article><article class="update"><span class="tag">Lobby</span><h3>Trade Hub</h3><p>Post an offer and browse active trade requests from the community.</p></article><article class="update"><span class="tag">Mobile</span><h3>Play Anywhere</h3><p>The entire trading page adapts to phones, tablets, and desktops.</p></article></div></section>
+</main>
+<footer><div class="shell">BloxGamerz · Community trading hub · Not affiliated with Roblox or Blox Fruits</div></footer>
+<script>
+const STORAGE='bloxgamerz-dealer-stock-v1';
+const EMOJIS=['🍈','🍓','🍇','🍊','🍎','🌊','🔥','❄️','🌙','⚡','🐉','🦁','🦊','🐋'];
+function loadStock(){try{return JSON.parse(localStorage.getItem(STORAGE)||'{}')}catch{return {}}}
+function saveStock(data){localStorage.setItem(STORAGE,JSON.stringify(data))}
+function renderList(id,names,timeId){const el=document.getElementById(id);if(!names?.length){el.innerHTML='<div class="empty">No stock recorded yet</div>';return}el.innerHTML=names.map((name,i)=>`<article class="fruit"><div class="fruitart">${EMOJIS[i%EMOJIS.length]}</div><div><div class="fruitname">${name}</div><div class="fruitmeta">Last seen stock</div></div></article>`).join('')}
+function getPrompt(dealer){const value=prompt(`Enter ${dealer} stock, separated by commas:`,`Portal, Buddha, Rumble, Shadow, Spider, Rubber`);if(value===null)return null;return value.split(',').map(x=>x.trim()).filter(Boolean)}
+function refresh(dealerPrompt=true){let data=loadStock();if(dealerPrompt){const regular=getPrompt('Regular Fruit Dealer');if(regular===null)return;const advanced=getPrompt('Advanced Fruit Dealer');if(advanced===null)return;data={regular,namesRegular:regular,advanced,namesAdvanced:advanced,regularTime:Date.now(),advancedTime:Date.now()};saveStock(data)}renderList('regularStock',data.namesRegular||data.regular,'regularTime');renderList('advancedStock',data.namesAdvanced||data.advanced,'advancedTime');const rt=data.regularTime?new Date(data.regularTime).toLocaleString():null,at=data.advancedTime?new Date(data.advancedTime).toLocaleString():null;document.getElementById('regularTime').textContent='Last seen: '+(rt||'—');document.getElementById('advancedTime').textContent='Last seen: '+(at||'—');document.getElementById('lastChecked').textContent='Last checked '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+document.getElementById('refreshStock').addEventListener('click',()=>refresh(true));
+document.getElementById('tradeForm').addEventListener('submit',e=>{e.preventEvent;});
+loadStock();refresh(false);
+</script>
 </body>
 </html>
